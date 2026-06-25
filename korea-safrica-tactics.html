@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>대한민국 대표팀 패스 흐름 시각화 (U자형 정체)</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #0f172a;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+    .container {
+      width: 100%;
+      max-width: 480px;
+      padding: 15px;
+      box-sizing: border-box;
+      background-color: #0f172a;
+      text-align: center;
+    }
+    h2 {
+      color: #38bdf8;
+      font-size: 14px;
+      font-weight: bold;
+      margin-top: 0;
+      margin-bottom: 12px;
+    }
+    svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    p {
+      color: #94a3b8;
+      font-size: 11px;
+      margin-bottom: 0;
+      margin-top: 10px;
+      line-height: 1.4;
+      text-align: left;
+    }
+    /* 간단한 애니메이션 효과 */
+    .pass-line {
+      stroke-dasharray: 6;
+      animation: dash 1.5s linear infinite;
+    }
+    @keyframes dash {
+      to {
+        stroke-dashoffset: -12;
+      }
+    }
+    .node-cb { fill: #ef4444; stroke: #fca5a5; }
+    .node-fb { fill: #3b82f6; stroke: #93c5fd; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>대한민국 대표팀 패스 흐름 시각화 (U자형 정체)</h2>
+    <svg viewBox="0 0 400 240">
+      <!-- 축구장 배경 -->
+      <rect width="400" height="240" rx="10" fill="#14532d" opacity="0.3" stroke="#22c55e" stroke-width="1.5" />
+      <line x1="200" y1="0" x2="200" y2="240" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="4,4" />
+      <circle cx="200" cy="120" r="40" fill="none" stroke="#22c55e" stroke-width="1.5" />
+
+      <!-- 선수 노드 -->
+      <circle cx="100" cy="120" r="14" class="node-cb" stroke-width="2" />
+      <text x="100" y="124" fill="#ffffff" font-size="10" font-weight="bold" text-anchor="middle">CB</text>
+
+      <circle cx="120" cy="50" r="14" class="node-fb" stroke-width="2" />
+      <text x="120" y="54" fill="#ffffff" font-size="10" font-weight="bold" text-anchor="middle">LB</text>
+
+      <circle cx="120" cy="190" r="14" class="node-fb" stroke-width="2" />
+      <text x="120" y="194" fill="#ffffff" font-size="10" font-weight="bold" text-anchor="middle">RB</text>
+
+      <!-- 상대 밀집 수비 영역 -->
+      <rect x="220" y="70" width="80" height="100" rx="8" fill="#e2e8f0" opacity="0.15" stroke="#94a3b8" stroke-dasharray="3,3" />
+      <text x="260" y="124" fill="#94a3b8" font-size="11" font-weight="bold" text-anchor="middle">남아공 수비</text>
+
+      <!-- 패스 애니메이션 경로 -->
+      <!-- CB <-> LB -->
+      <path d="M 104 107 L 116 63" stroke="#38bdf8" stroke-width="2.5" class="pass-line" fill="none" />
+      <path d="M 116 63 L 104 107" stroke="#38bdf8" stroke-width="2.5" class="pass-line" fill="none" />
+      <!-- CB <-> RB -->
+      <path d="M 104 133 L 116 177" stroke="#38bdf8" stroke-width="2.5" class="pass-line" fill="none" />
+      <path d="M 116 177 L 104 133" stroke="#38bdf8" stroke-width="2.5" class="pass-line" fill="none" />
+
+      <!-- 차단되는 패스 표시 -->
+      <path d="M 114 120 L 210 120" stroke="#ef4444" stroke-width="2" fill="none" />
+      <line x1="210" y1="114" x2="220" y2="120" stroke="#ef4444" stroke-width="2.5" />
+      <line x1="210" y1="126" x2="220" y2="120" stroke="#ef4444" stroke-width="2.5" />
+      <circle cx="215" cy="120" r="7" fill="#ef4444" />
+      <text x="215" y="123" fill="#ffffff" font-size="9" font-weight="bold" text-anchor="middle">X</text>
+
+      <text x="165" y="35" fill="#f43f5e" font-size="9" font-weight="bold" text-anchor="middle">U자형 외곽 패스 반복</text>
+      <text x="165" y="215" fill="#f43f5e" font-size="9" font-weight="bold" text-anchor="middle">U자형 외곽 패스 반복</text>
+    </svg>
+    <p>※ 화살표 애니메이션은 활발한 패스 경로를 뜻합니다. 중앙 밀집 지역(남아공 수비)으로의 전진 패스는 모두 차단(X)되었고, 좌우 풀백과 센터백 간의 의미 없는 공 돌리기만 반복되었습니다.</p>
+  </div>
+</body>
+</html>
